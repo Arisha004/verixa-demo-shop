@@ -111,6 +111,23 @@ def logout(request: Request):
     response.delete_cookie("sid")
     return response
 
+@app.post("/login")
+def login_submit(email: str = Form(""), password: str = Form("")):
+    token = login(email, password)
+    if not token:
+        return page("Log in", LOGIN_FORM.format(error='<p class="error" role="alert">Wrong email or password</p>'), 401)
+    response = RedirectResponse("/products", status_code=303)
+    response.set_cookie("sid", token, httponly=True, samesite="lax")
+    return response
+
+
+@app.get("/logout")
+def logout(request: Request):
+    sessions.pop(request.cookies.get("sid", ""), None)
+    response = RedirectResponse("/", status_code=303)
+    response.delete_cookie("sid")
+    return response
+
 
 @app.get("/products", response_class=HTMLResponse)
 def products_page(request: Request):
