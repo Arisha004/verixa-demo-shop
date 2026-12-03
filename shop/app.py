@@ -20,6 +20,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 FEATURES = ["login", "products", "cart", "checkout"]
 PRODUCTS = {1: ("Notebook", 4.50), 2: ("Pen set", 2.25), 3: ("Backpack", 30.00)}
 USERS = {"demo@shop.test": "shop-demo-pass"}  # a staging-only demo account, not a real secret
+USERS123 = {"demo@shop.test": "shop-demo-pass"}  # a staging-only demo account, not a real secret
 
 
 def bugs() -> set[str]:
